@@ -1,0 +1,202 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3351a14b-b8b4-4ea4-8ee0-34c8d850b8c6",
+              "name": "{{ $json.mensaje }}",
+              "value": "\"¡Ya casi es fin de semana Cairo! 🎉\"",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        -96
+      ],
+      "id": "8aaee91b-2e20-464a-a2ea-18515268fc03",
+      "name": "mensaje"
+    },
+    {
+      "parameters": {
+        "sendTo": "facturacapl1@gmail.com",
+        "subject": "Prueba desde n8n",
+        "emailType": "text",
+        "message": "{{ $json.mensaje }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        704,
+        -48
+      ],
+      "id": "a8c9588f-fa9a-4b27-9b67-550bb96522fc",
+      "name": "Send a message",
+      "webhookId": "129c3a1f-e8b7-4552-8eeb-6fae05be58cd",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "rIPur7MkwQVb8RSv",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              "triggerAtHour": 8
+            },
+            {}
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -96,
+        0
+      ],
+      "id": "24486042-4eba-45bf-801a-120a9be00b36",
+      "name": "Schedule Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "2a0b0a8e-a19c-4605-80f9-03e846ace467",
+              "leftValue": "={{$now.weekday()}}",
+              "rightValue": "5",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        0
+      ],
+      "id": "3b9c102a-c320-4fbd-9cfe-45bb0d56b9b7",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3351a14b-b8b4-4ea4-8ee0-34c8d850b8c6",
+              "name": "{{ $json.mensaje }}",
+              "value": "\"¡Ánimo Cairo, a darle con todo hoy! 🚀\"",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        400,
+        112
+      ],
+      "id": "fdcc8a5f-69cb-44c0-bf5c-33960e7815c8",
+      "name": "mensaje1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "mensaje": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "mensaje",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "mensaje1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "mensaje1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "c0c7c7f1-e703-4125-85cd-4a1aaaf7e068",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "45a5c84c4d3f9f6a474fe5903370c899d4b94491c48f7be3883de80be9b8146b"
+  },
+  "id": "ogBz3cBnLWwA2CE7",
+  "tags": []
+}
